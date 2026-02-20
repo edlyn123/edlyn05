@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<style>
+  body{ 
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+}
+</style>
+<body>
+    <div class="container">
+
+    <div class="form-box">
+        <h2>Enter Info</h2>
+        <input type="text" id="fname" placeholder="First Name"><br><br>
+        <input type="text" id="mname" placeholder="Middle Name"><br><br>
+        <input type="text" id="lname" placeholder="Last Name"><br><br>
+        <input type="number" id="age" placeholder="Age"><br><br>
+        <input type="text" id="email" placeholder="Email"><br><br>
+        <button id="submitBtn">Submit</button>
+    </div>
+
+     <div class="list-box">
+        <h2>Saved Info</h2>
+     <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Middle Name</th>
+        <th>Last Name</th>
+        <th>Age</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+    </div>
+    </div>     
+<script>
+ let registrationStack = [];
+
+document.getElementById("submitBtn").addEventListener("click", saveData);
+document.getElementById("deleteBtn").addEventListener("click", deleteLast);
+
+
+function saveData() {
+  const entry = {
+    first: document.getElementById('fname').value.trim(),
+    middle: document.getElementById('mname').value.trim(),
+    last: document.getElementById('lname').value.trim(),
+    age: document.getElementById('age').value.trim(),
+    email: document.getElementById('email').value.trim()
+  };
+
+  if (!entry.first || !entry.last || !entry.age || !entry.email) {
+    Swal.fire({
+      title: 'Oops!',
+      text: 'Please fill up all required fields!',
+      icon: 'error'
+    });
+    return;
+  }
+
+  if (isNaN(entry.age) || entry.age < 1 || entry.age > 120) {
+    Swal.fire({
+      title: 'Invalid Age!',
+      text: 'Please enter valid age (1-120)!',
+      icon: 'error'
+    });
+    return;
+  }
+
+  registrationStack.push(entry);
+
+  Swal.fire({
+    title: 'Success!',
+    text: 'Data Saved!',
+    icon: 'success'
+  });
+
+  renderTable();
+  clearForm();
+}
+
+
+function deleteLast() {
+  if (registrationStack.length === 0) {
+    Swal.fire({
+      title: 'Empty Stack!',
+      text: 'No data to remove.',
+      icon: 'warning'
+    });
+    return;
+  }
+
+  registrationStack.pop();
+
+  Swal.fire({
+    title: 'Removed!',
+    text: 'Last entry deleted.',
+    icon: 'success'
+  });
+
+  renderTable();
+}
+
+
+function renderTable() {
+  const tableBody = document.getElementById('tableBody');
+  tableBody.innerHTML = "";
+
+  for (let i = 0; i < registrationStack.length; i++) {
+    const p = registrationStack[i];
+
+    tableBody.innerHTML += `
+      <tr>
+        <td>${p.first}</td>
+        <td>${p.middle}</td>
+        <td>${p.last}</td>
+        <td>${p.age}</td>
+        <td>${p.email}</td>
+      </tr>
+    `;
+  }
+}
+
+
+function clearForm() {
+  document.getElementById('fname').value = "";
+  document.getElementById('mname').value = "";
+  document.getElementById('lname').value = "";
+  document.getElementById('age').value = "";
+  document.getElementById('email').value = "";
+}
+
+</script>
+</body>
+</html>
